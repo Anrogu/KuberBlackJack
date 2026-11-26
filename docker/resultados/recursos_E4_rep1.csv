@@ -1,0 +1,14 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T06:20:53.034+00:00,E4,1,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:20:58.199+00:00,E4,1,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:21:03.557+00:00,E4,1,procesador-689b7d9f69-sw78s,procesador,119m,119.0,94Mi,94.0
+2026-11-26T06:21:03.557+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:08.734+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:13.910+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:19.168+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:24.343+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:29.486+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:34.626+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:39.775+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:44.915+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0
+2026-11-26T06:21:50.052+00:00,E4,1,procesador-689b7d9f69-szjf5,procesador,123m,123.0,51Mi,51.0

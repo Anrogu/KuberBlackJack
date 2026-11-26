@@ -1,0 +1,21 @@
+# Artefactos compilados y cachés
+bin/
+*.class
+__pycache__/
+*.py[cod]
+
+# Entornos y editor
+.venv/
+venv/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Los CSV/JSON/PNG de docker/resultados SÍ se versionan: son la evidencia
+# experimental exigida por el proyecto. No los excluyas.
+
+# Respaldos locales de corridas anómalas: se conservan en disco, pero algunos
+# CSV superan el límite de 100 MB de GitHub. La versión final de cada corrida
+# sí está versionada en docker/resultados/.
+docker/resultados/anomalias_originales/
+docker/resultados/anomalias_rerun2/

@@ -1,0 +1,2 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:24:54.842+00:00,E2_2r,5,-,-,NO_DISPONIBLE,,NO_DISPONIBLE,metrics-server no disponible: Error from server (ServiceUnavailable): the server is currently unable to handle the request (get pods.metrics.k8s.io)

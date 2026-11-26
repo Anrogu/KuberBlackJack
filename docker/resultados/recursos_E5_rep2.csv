@@ -1,0 +1,13 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:55:59.818+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:04.949+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:10.068+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:15.194+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:20.315+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:25.443+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:30.568+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:35.686+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:40.803+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:45.953+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:51.077+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0
+2026-11-26T05:56:56.195+00:00,E5,2,procesador-7b8f885d4c-j27zl,procesador,124m,124.0,55Mi,55.0

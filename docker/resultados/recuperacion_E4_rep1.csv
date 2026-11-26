@@ -1,0 +1,2 @@
+﻿repeticion,pod_eliminado,inicio_prueba_iso,fallo_inyectado_iso,primera_caida_iso,primera_recuperacion_iso,fin_prueba_iso,tiempo_recuperacion_s,interrupcion_s,errores_http_pct,notas
+1,procesador-689b7d9f69-sw78s,2026-11-26T06:20:47.847+00:00,2026-11-26T06:21:03.075+00:00,2026-11-26T06:21:03.284+00:00,2026-11-26T06:21:08.147+00:00,2026-11-26T06:21:53.684+00:00,5.072,5.176,92.959,

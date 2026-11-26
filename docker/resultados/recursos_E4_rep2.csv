@@ -1,0 +1,19 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:49:52.205+00:00,E4,2,-,-,NO_DISPONIBLE,,NO_DISPONIBLE,metrics-server no disponible: error: metrics not available yet
+2026-11-26T05:50:03.155+00:00,E4,2,procesador-5476848958-2n5rx,procesador,155m,155.0,49Mi,49.0
+2026-11-26T05:50:03.155+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:08.464+00:00,E4,2,procesador-5476848958-2n5rx,procesador,155m,155.0,49Mi,49.0
+2026-11-26T05:50:08.464+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:13.685+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:18.912+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:24.076+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:29.203+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:34.321+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:39.439+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:44.567+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:49.683+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:54.795+00:00,E4,2,procesador-5476848958-whx5z,procesador,63m,63.0,49Mi,49.0
+2026-11-26T05:50:59.907+00:00,E4,2,procesador-5476848958-hxr4f,procesador,43m,43.0,52Mi,52.0
+2026-11-26T05:50:59.907+00:00,E4,2,procesador-5476848958-whx5z,procesador,286m,286.0,91Mi,91.0
+2026-11-26T05:51:05.038+00:00,E4,2,procesador-5476848958-hxr4f,procesador,43m,43.0,52Mi,52.0
+2026-11-26T05:51:05.038+00:00,E4,2,procesador-5476848958-whx5z,procesador,286m,286.0,91Mi,91.0

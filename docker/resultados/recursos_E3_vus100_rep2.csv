@@ -1,0 +1,14 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:34:48.870+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,176m,176.0,98Mi,98.0
+2026-11-26T05:34:53.989+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,176m,176.0,98Mi,98.0
+2026-11-26T05:34:59.159+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:04.281+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:09.408+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:14.551+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:19.669+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:24.805+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:29.928+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:35.064+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:40.182+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:45.346+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0
+2026-11-26T05:35:50.482+00:00,E3_vus100,2,procesador-5476848958-jbhsm,procesador,170m,170.0,98Mi,98.0

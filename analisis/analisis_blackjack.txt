@@ -1,0 +1,128 @@
+========================================
+       ANÁLISIS GENERAL DE BLACKJACK
+========================================
+Contenedores utilizados:
+- blackjack-crupier
+- blackjack-jugadores
+
+
+========================================
+PARTIDA 1
+========================================
+Número de jugadores: 6
+Contenedor jugadores: blackjack-jugadores
+Contenedor crupier: blackjack-crupier
+Crupier: 19 | [K] [9]
+
+Jugador    Estrategia         Gana    Pierde   Empata   Blackjack 
+----------------------------------------------------------------------
+1          CONSERVADOR        1       0        0        0         
+2          CONSERVADOR        0       1        0        0         
+3          COMO_CRUPIER       0       1        0        0         
+4          AGRESIVO           0       0        1        0         
+5          COMO_CRUPIER       0       1        0        0         
+6          BASICA             1       0        0        0         
+----------------------------------------------------------------------
+Fin de la partida 1
+
+
+========================================
+          RESUMEN GENERAL
+========================================
+Partidas jugadas: 1
+Total de jugadores participantes: 6
+Victorias totales: 2
+Derrotas totales: 3
+Empates totales: 1
+Blackjacks totales: 0
+
+Contenedores utilizados:
+- blackjack-crupier
+- blackjack-jugadores
+========================================
+
+========================================
+PARTIDA 1
+========================================
+Número de jugadores: 4
+Contenedor jugadores: blackjack-jugadores
+Contenedor crupier: blackjack-crupier
+Crupier: 19 | [5] [3] [A]
+
+Jugador    Estrategia         Gana    Pierde   Empata   Blackjack 
+----------------------------------------------------------------------
+1          BASICA             1       0        0        0         
+2          COMO_CRUPIER       1       0        0        0         
+3          BASICA             0       1        0        0         
+4          CONSERVADOR        0       1        0        0         
+----------------------------------------------------------------------
+Fin de la partida 1
+
+
+========================================
+PARTIDA 1
+========================================
+Número de jugadores: 1
+Contenedor jugadores: blackjack-jugadores
+Contenedor crupier: blackjack-crupier
+Crupier: 19 | [5] [6] [3] [5]
+
+Jugador    Estrategia         Gana    Pierde   Empata   Blackjack 
+----------------------------------------------------------------------
+1          COMO_CRUPIER       1       0        0        0         
+----------------------------------------------------------------------
+Fin de la partida 1
+
+
+========================================
+PARTIDA 2
+========================================
+Número de jugadores: 5
+Contenedor jugadores: blackjack-jugadores
+Contenedor crupier: blackjack-crupier
+Crupier: 20 | [2] [8] [Q]
+
+Jugador    Estrategia         Gana    Pierde   Empata   Blackjack 
+----------------------------------------------------------------------
+1          CONSERVADOR        0       1        0        0         
+2          BASICA             0       1        0        0         
+3          AGRESIVO           0       1        0        0         
+4          BASICA             0       1        0        0         
+5          BASICA             0       1        0        0         
+----------------------------------------------------------------------
+Fin de la partida 2
+
+
+========================================
+          RESUMEN GENERAL
+========================================
+Partidas jugadas: 2
+Total de jugadores participantes: 6
+Victorias totales: 1
+Derrotas totales: 5
+Empates totales: 0
+Blackjacks totales: 0
+
+Contenedores utilizados:
+- blackjack-crupier
+- blackjack-jugadores
+========================================
+
+========================================
+PARTIDA 1
+========================================
+Número de jugadores: 5
+Contenedor jugadores: blackjack-jugadores
+Contenedor crupier: blackjack-crupier
+Crupier: 24 | [4] [10] [K]
+
+Jugador    Estrategia         Gana    Pierde   Empata   Blackjack 
+----------------------------------------------------------------------
+1          BASICA             0       1        0        0         
+2          BASICA             0       1        0        0         
+3          CONSERVADOR        1       0        0        0         
+4          AGRESIVO           1       0        0        0         
+5          CONSERVADOR        1       0        0        0         
+----------------------------------------------------------------------
+Fin de la partida 1
+

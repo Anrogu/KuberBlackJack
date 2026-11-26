@@ -1,0 +1,2 @@
+﻿repeticion,pod_eliminado,inicio_prueba_iso,fallo_inyectado_iso,primera_caida_iso,primera_recuperacion_iso,fin_prueba_iso,tiempo_recuperacion_s,interrupcion_s,errores_http_pct,notas
+5,procesador-5476848958-785x8,2026-11-26T05:53:24.160+00:00,2026-11-26T05:53:39.303+00:00,,,2026-11-26T05:54:31.917+00:00,0.0,0.0,38.16,No se observo caida en /salud tras eliminar el pod (otra replica atendio las sondas o la caida fue menor a 0.2 s).

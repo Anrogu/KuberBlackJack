@@ -1,0 +1,11 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:58:41.805+00:00,E5,4,-,-,NO_DISPONIBLE,,NO_DISPONIBLE,metrics-server no disponible: error: metrics not available yet
+2026-11-26T05:59:02.499+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:07.634+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:12.775+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:17.905+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:23.034+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:28.161+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:33.291+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:38.444+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0
+2026-11-26T05:59:43.566+00:00,E5,4,procesador-657c765ff9-6qm22,procesador,280m,280.0,78Mi,78.0

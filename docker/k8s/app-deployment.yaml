@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: procesador
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: procesador
+  template:
+    metadata:
+      labels:
+        app: procesador
+    spec:
+      containers:
+        - name: procesador
+          image: blackjack-procesador:latest
+          # La imagen se carga con "minikube image load", no se descarga
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_URL
+              value: jdbc:postgresql://postgres:5432/blackjack
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_USER
+            - name: DB_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+            - name: HILOS
+              value: "16"
+          readinessProbe:
+            httpGet:
+              path: /salud
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /salud
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            # /salud también consulta PostgreSQL. Bajo carga extrema esa
+            # consulta puede tardar; con 6 fallos (60 s) evitamos que el
+            # liveness mate al pod durante una corrida de 60 s y destruya
+            # el port-forward de k6. Readiness sí sigue siendo estricto.
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

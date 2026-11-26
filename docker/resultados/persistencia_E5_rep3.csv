@@ -1,0 +1,2 @@
+﻿repeticion,partidas_antes,partidas_despues,partidas_esperadas,guardadas,perdidas,duplicadas,violaciones_antes,violaciones_despues,resultado,notas
+3,110754,112701,112701,1947,0,0,0,0,OK,partidas_esperadas usa check 'estado 201' de k6 (root_group). El script k6 actual no distingue respuestas 201 de 200 duplicadas; esas duplicadas no se pueden detectar con esta medición.

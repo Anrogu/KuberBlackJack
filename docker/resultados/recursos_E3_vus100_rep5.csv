@@ -1,0 +1,14 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T06:19:17.276+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:22.491+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:28.287+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:33.421+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:38.590+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:43.733+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:48.888+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:54.029+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,9m,9.0,87Mi,87.0
+2026-11-26T06:19:59.177+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:20:04.347+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:20:09.499+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:20:14.645+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0
+2026-11-26T06:20:19.827+00:00,E3_vus100,5,procesador-689b7d9f69-sw78s,procesador,133m,133.0,94Mi,94.0

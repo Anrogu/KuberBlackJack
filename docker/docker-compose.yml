@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: blackjack-postgres
+    environment:
+      POSTGRES_DB: blackjack
+      POSTGRES_USER: blackjack
+      POSTGRES_PASSWORD: blackjack
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blackjack -d blackjack"]
+      interval: 3s
+      retries: 10
+
+  crupier:
+    build: ./crupier
+    container_name: blackjack-crupier
+
+  jugadores:
+    build: ./jugadores
+    container_name: blackjack-jugadores
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/blackjack
+      DB_USER: blackjack
+      DB_PASS: blackjack
+    depends_on:
+      postgres:
+        condition: service_healthy
+      crupier:
+        condition: service_started
+    stdin_open: true
+    tty: true
+
+  procesador:
+    build: ./procesador
+    container_name: blackjack-procesador
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/blackjack
+      DB_USER: blackjack
+      DB_PASS: blackjack
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

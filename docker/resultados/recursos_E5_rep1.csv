@@ -1,0 +1,13 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:54:40.012+00:00,E5,1,procesador-5476848958-whx5z,procesador,203m,203.0,91Mi,91.0
+2026-11-26T05:54:45.143+00:00,E5,1,procesador-5476848958-whx5z,procesador,203m,203.0,91Mi,91.0
+2026-11-26T05:54:50.298+00:00,E5,1,procesador-5476848958-whx5z,procesador,203m,203.0,91Mi,91.0
+2026-11-26T05:54:55.418+00:00,E5,1,procesador-5476848958-whx5z,procesador,203m,203.0,91Mi,91.0
+2026-11-26T05:55:00.545+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:05.663+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:10.783+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:15.915+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:21.035+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:26.155+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:31.290+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0
+2026-11-26T05:55:36.415+00:00,E5,1,procesador-5476848958-whx5z,procesador,158m,158.0,91Mi,91.0

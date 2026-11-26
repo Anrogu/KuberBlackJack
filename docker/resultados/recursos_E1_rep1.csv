@@ -1,0 +1,12 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:03:56.547+00:00,E1,1,-,-,NO_DISPONIBLE,,NO_DISPONIBLE,metrics-server no disponible: error: metrics not available yet
+2026-11-26T05:04:01.968+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:07.189+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:12.362+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:17.633+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:22.835+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:28.154+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:33.322+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:38.508+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:43.911+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0
+2026-11-26T05:04:49.169+00:00,E1,1,procesador-5476848958-jbhsm,procesador,95m,95.0,51Mi,51.0

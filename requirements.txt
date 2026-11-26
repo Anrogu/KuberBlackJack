@@ -1,0 +1,7 @@
+# Generación de gráficas en docker/analisis/analizar.py (opcional).
+# El análisis funciona sin esta dependencia; solo se omiten las imágenes PNG.
+matplotlib>=3.7
+
+# Generación del PDF con scripts/generar_pdf.py (opcional).
+# Usa las fuentes DejaVu de matplotlib si están disponibles.
+reportlab>=4.0

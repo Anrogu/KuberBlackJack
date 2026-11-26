@@ -1,0 +1,11 @@
+﻿timestamp_iso,escenario,repeticion,pod,contenedor,cpu,cpu_milicores,memoria,memoria_MiB
+2026-11-26T05:23:15.559+00:00,E2_1r,5,procesador-5476848958-8f68g,procesador,19m,19.0,51Mi,51.0
+2026-11-26T05:23:15.559+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:15.559+00:00,E2_1r,5,procesador-5476848958-tsgnl,procesador,28m,28.0,57Mi,57.0
+2026-11-26T05:23:21.137+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:30.764+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:36.962+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:42.216+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:47.398+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:23:54.115+00:00,E2_1r,5,procesador-5476848958-jbhsm,procesador,143m,143.0,92Mi,92.0
+2026-11-26T05:24:17.974+00:00,E2_1r,5,-,-,NO_DISPONIBLE,,NO_DISPONIBLE,"metrics-server no disponible: error: Metrics not available for pod default/procesador-5476848958-jbhsm, age: 20m58.959373s"
