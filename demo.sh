@@ -40,6 +40,7 @@ export PATH
 IMAGEN="blackjack-procesador:latest"
 IMAGEN_PG="postgres:16"
 K6_BIN="${K6:-k6}"
+K6_VERSION="${K6_VERSION:-}"
 REBUILD=0
 DO_LOCAL=1
 FULL=0
@@ -88,6 +89,7 @@ Uso:
 
 Variables utiles:
   BIN_DIR=~/.local/bin      donde se guardan minikube/kubectl/k6 descargados
+  K6_VERSION=v2.4.0         version fija de k6 (por defecto, la ultima)
   MINIKUBE_CPUS=3           CPUs asignadas a Minikube (por defecto se detectan)
   MINIKUBE_MEMORY=6144      MB de RAM para Minikube (por defecto se detectan)
 
@@ -201,10 +203,15 @@ instalar_kubectl() {
 }
 
 instalar_k6() {
-  local tag url tmp
-  tag="$(descargar_texto "https://api.github.com/repos/grafana/k6/releases/latest" \
-    | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"
-  [[ -n "$tag" ]] || { error "No se pudo obtener la ultima version de k6."; return 1; }
+  local tag="${K6_VERSION:-}" url tmp
+  if [[ -z "$tag" ]]; then
+    tag="$(descargar_texto "https://api.github.com/repos/grafana/k6/releases/latest" \
+      | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"
+  fi
+  if [[ -z "$tag" ]]; then
+    tag="v2.4.0"
+    aviso "No se pudo consultar la ultima version de k6; se usa $tag."
+  fi
   url="https://github.com/grafana/k6/releases/download/${tag}/k6-${tag}-${SO}-${ARCH}.tar.gz"
   tmp="$(mktemp -d)"
   info "Descargando k6 $tag ($SO/$ARCH)..."
