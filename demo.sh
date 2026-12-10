@@ -18,6 +18,18 @@ set -Eeuo pipefail
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$RAIZ"
 
+# Busca las herramientas en ubicaciones habituales aunque el usuario no las
+# tenga en PATH (por ejemplo, una instalación local sin sudo).
+# Se recorren en orden inverso porque cada uno se antepone a PATH: así
+# ~/.local/bin queda al principio y tiene prioridad.
+for _dir in /tmp/opencode/tools /usr/bin /usr/local/bin "$HOME/.local/bin"; do
+  if [[ -d "$_dir" && ":$PATH:" != *":$_dir:"* ]]; then
+    PATH="$_dir:$PATH"
+  fi
+done
+unset _dir
+export PATH
+
 IMAGEN="blackjack-procesador:latest"
 IMAGEN_PG="postgres:16"
 K6_BIN="${K6:-k6}"
@@ -83,10 +95,24 @@ elegir_puerto() {
 }
 
 requerir() {
-  command -v "$1" >/dev/null 2>&1 || {
-    error "Falta '$1' en el PATH."
-    exit 1
-  }
+  command -v "$1" >/dev/null 2>&1 && return 0
+  error "Falta '$1' en el PATH."
+  case "$1" in
+    minikube)
+      error "Instálalo con: curl -Lo ~/.local/bin/minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 && chmod +x ~/.local/bin/minikube"
+      ;;
+    kubectl)
+      error "Instálalo con: curl -Lo ~/.local/bin/kubectl https://dl.k8s.io/release/\$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl && chmod +x ~/.local/bin/kubectl"
+      ;;
+    docker)
+      error "Instálalo desde https://docs.docker.com/engine/install/ y arranca el servicio."
+      ;;
+    curl)
+      error "Instálalo con: sudo apt install curl"
+      ;;
+  esac
+  error "Este script busca también en ~/.local/bin y /usr/local/bin."
+  exit 1
 }
 
 json() {
