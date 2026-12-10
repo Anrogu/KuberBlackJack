@@ -30,23 +30,32 @@ spec:
               subPath: pgdata
             - name: esquema
               mountPath: /docker-entrypoint-initdb.d
+          # Los timeouts son holgados a propósito: con el timeout por defecto
+          # (1 s) pg_isready puede expirar bajo carga, Kubernetes reinicia
+          # PostgreSQL y se pierden conexiones en plena prueba.
           readinessProbe:
             exec:
               command: ["pg_isready", "-U", "blackjack", "-d", "blackjack"]
             initialDelaySeconds: 5
             periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 6
           livenessProbe:
             exec:
               command: ["pg_isready", "-U", "blackjack", "-d", "blackjack"]
             initialDelaySeconds: 20
             periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 6
           resources:
             requests:
-              cpu: 100m
+              cpu: 200m
               memory: 256Mi
             limits:
-              cpu: 500m
-              memory: 512Mi
+              # 500m provocaba picos de CPU que hacían fallar el probe de
+              # liveness; 1000m da margen suficiente en minikube.
+              cpu: 1000m
+              memory: 768Mi
       volumes:
         - name: datos
           persistentVolumeClaim:
