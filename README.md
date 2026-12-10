@@ -58,16 +58,32 @@ El servidor TCP del crupier atiende **una conexión por partida** y no forma par
 
 Instalados y accesibles desde la raíz del proyecto:
 
-- Docker (con Docker Engine en funcionamiento).
-- Minikube.
-- `kubectl`.
-- k6.
-- Python 3.11 o superior.
+- Docker (con Docker Engine en funcionamiento). **Único requisito obligatorio de `demo.sh`.**
+- Minikube, `kubectl` y k6: `demo.sh` los descarga automáticamente en `~/.local/bin` si faltan. Para el flujo manual deben estar instalados.
+- Python 3.11 o superior (opcional para `demo.sh`; necesario para los experimentos).
 - Git.
-- Recursos recomendados: **4 CPU y 8 GB de RAM** para Minikube.
-- En Windows: **WSL2** habilitado (backend recomendado para Docker Desktop y Minikube).
+- Recursos recomendados: **4 CPU y 8 GB de RAM** para Minikube. `demo.sh` detecta los recursos del equipo y ajusta Minikube automáticamente.
+- En Windows: **WSL2** habilitado (backend recomendado para Docker Desktop y Minikube). Ejecuta `demo.sh` dentro de WSL.
 
 Java 17 no hace falta en el host si todo se compila dentro de las imágenes Docker; sí es necesario si se quiere ejecutar la demo de `src/` fuera de contenedores.
+
+## Demo rápida (Linux, macOS o WSL)
+
+`demo.sh` automatiza todo el recorrido: descarga `minikube`, `kubectl` y `k6` si faltan, arranca Minikube con los recursos del equipo, construye y carga la imagen, despliega, prueba la API, simula la caída de un pod y ejecuta una carga corta con k6.
+
+```bash
+./demo.sh --check   # solo valida y prepara las herramientas
+./demo.sh           # demo completa (~2-3 minutos)
+```
+
+Solo necesita Docker en ejecución. Variables opcionales:
+
+```bash
+BIN_DIR=~/.local/bin ./demo.sh      # dónde guardar las herramientas descargadas
+MINIKUBE_CPUS=3 MINIKUBE_MEMORY=6144 ./demo.sh
+PORT=8080 ./demo.sh                 # fuerza el puerto local
+./demo.sh --no-install              # no descargar nada
+```
 
 ## Arranque desde cero
 

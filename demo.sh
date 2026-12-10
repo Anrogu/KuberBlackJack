@@ -6,10 +6,14 @@
 #   ./demo.sh                 # demo completa (local + Kubernetes + API + caida + k6)
 #   ./demo.sh --no-local      # omite la demo Java de src/
 #   ./demo.sh --rebuild       # reconstruye la imagen del procesador
+#   ./demo.sh --no-install    # no descarga herramientas que falten
 #   PORT=8080 ./demo.sh       # fuerza el puerto local (por defecto busca uno libre)
 #   ./demo.sh --full          # ademas ejecuta E1..E5 (5 reps de 60 s, ~1 hora)
 #
-# Requisitos: docker, minikube, kubectl, curl. Opcional: java/javac y k6.
+# Requisitos: docker en ejecucion. El script descarga automaticamente
+# minikube, kubectl y k6 en ~/.local/bin si no estan instalados. Opcional:
+# java/javac para la demo local y python3 para la prueba de concurrencia.
+#
 # El script no borra el PVC ni el cluster. Solo elimina un pod del procesador
 # para demostrar la recuperacion automatica del Deployment.
 # ---------------------------------------------------------------------------
@@ -18,11 +22,14 @@ set -Eeuo pipefail
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$RAIZ"
 
+# Carpeta local para herramientas descargadas sin sudo.
+BIN_DIR="${BIN_DIR:-$HOME/.local/bin}"
+
 # Busca las herramientas en ubicaciones habituales aunque el usuario no las
 # tenga en PATH (por ejemplo, una instalación local sin sudo).
 # Se recorren en orden inverso porque cada uno se antepone a PATH: así
 # ~/.local/bin queda al principio y tiene prioridad.
-for _dir in /tmp/opencode/tools /usr/bin /usr/local/bin "$HOME/.local/bin"; do
+for _dir in /usr/bin /usr/local/bin "$BIN_DIR" "$HOME/.local/bin"; do
   if [[ -d "$_dir" && ":$PATH:" != *":$_dir:"* ]]; then
     PATH="$_dir:$PATH"
   fi
@@ -36,7 +43,13 @@ K6_BIN="${K6:-k6}"
 REBUILD=0
 DO_LOCAL=1
 FULL=0
+CHECK=0
+AUTO_INSTALL=1
 PORT="${PORT:-}"
+SO=""
+ARCH=""
+MINIKUBE_CPUS="${MINIKUBE_CPUS:-}"
+MINIKUBE_MEMORY="${MINIKUBE_MEMORY:-}"
 
 DEMO_DIR="${TMPDIR:-/tmp}/blackjack-demo"
 mkdir -p "$DEMO_DIR"
@@ -61,7 +74,26 @@ seccion() {
 }
 
 uso() {
-  sed -n '3,15p' "$0" | sed 's/^# \{0,1\}//'
+  cat <<'AYUDA'
+Demo guiada del proyecto Blackjack distribuido.
+
+Uso:
+  ./demo.sh                 demo completa (local + Kubernetes + API + caida + k6)
+  ./demo.sh --no-local      omite la demo Java de src/
+  ./demo.sh --rebuild       reconstruye la imagen del procesador
+  ./demo.sh --no-install    no descarga herramientas que falten
+  ./demo.sh --check         solo comprueba/prepara herramientas y sale
+  PORT=8080 ./demo.sh       fuerza el puerto local (por defecto busca uno libre)
+  ./demo.sh --full          ademas ejecuta E1..E5 (5 reps de 60 s, ~1 hora)
+
+Variables utiles:
+  BIN_DIR=~/.local/bin      donde se guardan minikube/kubectl/k6 descargados
+  MINIKUBE_CPUS=3           CPUs asignadas a Minikube (por defecto se detectan)
+  MINIKUBE_MEMORY=6144      MB de RAM para Minikube (por defecto se detectan)
+
+Requisitos: docker en ejecucion. Si faltan minikube, kubectl o k6, el script
+los descarga automaticamente. Opcional: java/javac y python3.
+AYUDA
 }
 
 cleanup() {
@@ -76,6 +108,25 @@ trap cleanup EXIT INT TERM
 
 puerto_ocupado() {
   # Devuelve 0 si hay algo escuchando en 127.0.0.1:$1.
+  # Se prueban varias alternativas para funcionar en Linux y macOS.
+  if command -v nc >/dev/null 2>&1; then
+    nc -z 127.0.0.1 "$1" >/dev/null 2>&1
+    return $?
+  fi
+  if command -v python3 >/dev/null 2>&1; then
+    python3 - "$1" <<'PY' >/dev/null 2>&1
+import socket, sys
+s = socket.socket()
+s.settimeout(1)
+try:
+    s.connect(("127.0.0.1", int(sys.argv[1])))
+except OSError:
+    sys.exit(1)
+finally:
+    s.close()
+PY
+    return $?
+  fi
   timeout 1 bash -c "</dev/tcp/127.0.0.1/$1" >/dev/null 2>&1
 }
 
@@ -94,25 +145,150 @@ elegir_puerto() {
   done
 }
 
-requerir() {
-  command -v "$1" >/dev/null 2>&1 && return 0
-  error "Falta '$1' en el PATH."
-  case "$1" in
-    minikube)
-      error "Instálalo con: curl -Lo ~/.local/bin/minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 && chmod +x ~/.local/bin/minikube"
+detectar_plataforma() {
+  case "$(uname -s)" in
+    Linux)  SO=linux ;;
+    Darwin) SO=darwin ;;
+    *)      SO=linux; aviso "Sistema $(uname -s) no reconocido; se intentara linux." ;;
+  esac
+  case "$(uname -m)" in
+    x86_64|amd64)  ARCH=amd64 ;;
+    aarch64|arm64) ARCH=arm64 ;;
+    *) error "Arquitectura no soportada: $(uname -m)"; exit 1 ;;
+  esac
+}
+
+descargar() { # url destino
+  local url="$1" destino="$2"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fL --retry 3 --connect-timeout 15 -o "$destino" "$url"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -O "$destino" "$url"
+  else
+    error "Se necesita curl o wget para descargar herramientas."
+    return 1
+  fi
+}
+
+descargar_texto() {
+  local url="$1"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 3 --connect-timeout 15 "$url"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -qO- "$url"
+  else
+    return 1
+  fi
+}
+
+instalar_minikube() {
+  local url="https://storage.googleapis.com/minikube/releases/latest/minikube-${SO}-${ARCH}"
+  info "Descargando minikube ($SO/$ARCH)..."
+  descargar "$url" "$BIN_DIR/minikube.tmp" || return 1
+  chmod +x "$BIN_DIR/minikube.tmp"
+  mv -f "$BIN_DIR/minikube.tmp" "$BIN_DIR/minikube"
+}
+
+instalar_kubectl() {
+  local version url
+  version="$(descargar_texto "https://dl.k8s.io/release/stable.txt" | tr -d '[:space:]')"
+  [[ -n "$version" ]] || { error "No se pudo obtener la version estable de kubectl."; return 1; }
+  url="https://dl.k8s.io/release/${version}/bin/${SO}/${ARCH}/kubectl"
+  info "Descargando kubectl $version ($SO/$ARCH)..."
+  descargar "$url" "$BIN_DIR/kubectl.tmp" || return 1
+  chmod +x "$BIN_DIR/kubectl.tmp"
+  mv -f "$BIN_DIR/kubectl.tmp" "$BIN_DIR/kubectl"
+}
+
+instalar_k6() {
+  local tag url tmp
+  tag="$(descargar_texto "https://api.github.com/repos/grafana/k6/releases/latest" \
+    | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)"
+  [[ -n "$tag" ]] || { error "No se pudo obtener la ultima version de k6."; return 1; }
+  url="https://github.com/grafana/k6/releases/download/${tag}/k6-${tag}-${SO}-${ARCH}.tar.gz"
+  tmp="$(mktemp -d)"
+  info "Descargando k6 $tag ($SO/$ARCH)..."
+  if ! descargar "$url" "$tmp/k6.tar.gz" \
+     || ! tar -xzf "$tmp/k6.tar.gz" -C "$tmp" \
+     || [[ ! -x "$tmp/k6-${tag}-${SO}-${ARCH}/k6" ]]; then
+    rm -rf "$tmp"
+    return 1
+  fi
+  mv -f "$tmp/k6-${tag}-${SO}-${ARCH}/k6" "$BIN_DIR/k6"
+  chmod +x "$BIN_DIR/k6"
+  rm -rf "$tmp"
+}
+
+preparar_herramientas() {
+  detectar_plataforma
+  info "Plataforma: $SO/$ARCH; herramientas en: $BIN_DIR"
+  mkdir -p "$BIN_DIR"
+
+  local t
+  for t in minikube kubectl; do
+    if command -v "$t" >/dev/null 2>&1; then
+      ok "$t: $(command -v "$t")"
+      continue
+    fi
+    if [[ "$AUTO_INSTALL" -ne 1 ]]; then
+      error "Falta '$t' y se pidio no descargar (--no-install)."
+      exit 1
+    fi
+    "instalar_$t" || { error "No se pudo instalar $t."; exit 1; }
+    hash -r
+    PATH="$BIN_DIR:$PATH"
+    export PATH
+    ok "$t instalado en $BIN_DIR/$t"
+  done
+
+  if command -v "$K6_BIN" >/dev/null 2>&1; then
+    ok "k6: $K6_BIN"
+  elif [[ "$AUTO_INSTALL" -eq 1 ]]; then
+    if instalar_k6; then
+      K6_BIN="$BIN_DIR/k6"
+      hash -r
+      ok "k6 instalado en $K6_BIN"
+    else
+      aviso "No se pudo instalar k6; se omitira la prueba de carga."
+    fi
+  else
+    aviso "k6 no encontrado; se omitira la prueba de carga."
+  fi
+}
+
+detectar_recursos() {
+  local cpus mem_mb prop
+  if [[ "$SO" == darwin ]]; then
+    cpus="$(sysctl -n hw.ncpu 2>/dev/null || echo 2)"
+    mem_mb=$(( $(sysctl -n hw.memsize 2>/dev/null || echo 4294967296) / 1048576 ))
+  else
+    cpus="$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
+    mem_mb="$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 4096)"
+  fi
+  if [[ -z "$MINIKUBE_CPUS" ]]; then
+    if (( cpus >= 4 )); then MINIKUBE_CPUS=3; else MINIKUBE_CPUS=2; fi
+  fi
+  if [[ -z "$MINIKUBE_MEMORY" ]]; then
+    prop=$(( mem_mb / 2 ))
+    (( prop > 6144 )) && prop=6144
+    (( prop < 2560 )) && prop=2560
+    MINIKUBE_MEMORY="$prop"
+  fi
+  ok "Recursos para Minikube: ${MINIKUBE_CPUS} CPU, ${MINIKUBE_MEMORY} MB (host: ${cpus} CPU, ${mem_mb} MB)"
+}
+
+guia_docker() {
+  error "Docker es el unico requisito que no se instala automaticamente."
+  case "$SO" in
+    darwin)
+      error "Instala Docker Desktop: https://www.docker.com/products/docker-desktop/"
       ;;
-    kubectl)
-      error "Instálalo con: curl -Lo ~/.local/bin/kubectl https://dl.k8s.io/release/\$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl && chmod +x ~/.local/bin/kubectl"
-      ;;
-    docker)
-      error "Instálalo desde https://docs.docker.com/engine/install/ y arranca el servicio."
-      ;;
-    curl)
-      error "Instálalo con: sudo apt install curl"
+    *)
+      error "Instala Docker Engine: https://docs.docker.com/engine/install/"
+      error "Luego arrancalo: sudo systemctl start docker"
+      error "Y agrega tu usuario al grupo: sudo usermod -aG docker \$USER (cierra sesion y vuelve a entrar)"
       ;;
   esac
-  error "Este script busca también en ~/.local/bin y /usr/local/bin."
-  exit 1
 }
 
 json() {
@@ -128,8 +304,10 @@ nuevo_uuid() {
     cat /proc/sys/kernel/random/uuid
   elif command -v uuidgen >/dev/null 2>&1; then
     uuidgen
-  else
+  elif command -v python3 >/dev/null 2>&1; then
     python3 -c 'import uuid; print(uuid.uuid4())'
+  else
+    printf '%s-%s-%s-%s\n' "$(date +%s)" "$RANDOM" "$RANDOM" "$RANDOM"
   fi
 }
 
@@ -171,9 +349,11 @@ iniciar_port_forward() {
 # ---------------------------------------------------------------------------
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --no-local) DO_LOCAL=0 ;;
-    --rebuild)  REBUILD=1 ;;
-    --full)     FULL=1 ;;
+    --no-local)   DO_LOCAL=0 ;;
+    --rebuild)    REBUILD=1 ;;
+    --no-install) AUTO_INSTALL=0 ;;
+    --check)      CHECK=1 ;;
+    --full)       FULL=1 ;;
     --port)     PORT="${2:?Falta el numero de puerto}"; shift ;;
     -h|--help)  uso; exit 0 ;;
     *) error "Opcion desconocida: $1"; uso; exit 1 ;;
@@ -184,12 +364,31 @@ done
 # ---------------------------------------------------------------------------
 # Comprobaciones
 # ---------------------------------------------------------------------------
-seccion "0. Comprobando herramientas"
-for herramienta in docker minikube kubectl curl; do
-  requerir "$herramienta"
-  ok "$herramienta: $(command -v "$herramienta")"
-done
-docker info >/dev/null 2>&1 || { error "Docker no esta en ejecucion."; exit 1; }
+seccion "0. Preparando herramientas"
+if ! command -v docker >/dev/null 2>&1; then
+  detectar_plataforma
+  error "Docker no esta instalado."
+  guia_docker
+  exit 1
+fi
+ok "docker: $(command -v docker)"
+if ! docker info >/dev/null 2>&1; then
+  detectar_plataforma
+  error "Docker esta instalado pero no responde."
+  guia_docker
+  exit 1
+fi
+ok "Docker en ejecucion."
+
+if ! command -v curl >/dev/null 2>&1; then
+  error "Se necesita 'curl' para las peticiones HTTP de la demo."
+  error "Instalalo con: sudo apt install curl (Debian/Ubuntu) o brew install curl (macOS)."
+  exit 1
+fi
+ok "curl: $(command -v curl)"
+
+preparar_herramientas
+detectar_recursos
 elegir_puerto
 ok "Puerto local de la demo: $PORT"
 
@@ -198,6 +397,12 @@ if command -v javac >/dev/null 2>&1; then
 else
   aviso "javac no encontrado: se omite la demo local."
   DO_LOCAL=0
+fi
+
+if [[ "$CHECK" -eq 1 ]]; then
+  seccion "Comprobacion completada"
+  ok "Este equipo puede ejecutar la demo con: ./demo.sh"
+  exit 0
 fi
 
 # ---------------------------------------------------------------------------
@@ -217,8 +422,13 @@ fi
 # ---------------------------------------------------------------------------
 seccion "2. Preparando Minikube e imagenes"
 if ! minikube status >/dev/null 2>&1; then
-  info "Minikube no esta listo; arrancando (3 CPU, 6 GB)..."
-  minikube start --driver=docker --cpus=3 --memory=6144
+  info "Minikube no esta listo; arrancando (${MINIKUBE_CPUS} CPU, ${MINIKUBE_MEMORY} MB)..."
+  if ! minikube start --driver=docker --cpus="$MINIKUBE_CPUS" --memory="$MINIKUBE_MEMORY"; then
+    error "Minikube no pudo arrancar con el driver docker."
+    error "Revisa que Docker funcione y que haya recursos libres."
+    error "Tambien puedes probar a mano: minikube start --driver=docker"
+    exit 1
+  fi
 else
   ok "Minikube ya esta en ejecucion."
 fi
@@ -301,7 +511,8 @@ ok "API verificada."
 # 5. Concurrencia
 # ---------------------------------------------------------------------------
 seccion "5. Concurrencia: 20 partidas en paralelo"
-python3 - "$BASE" <<'PY'
+if command -v python3 >/dev/null 2>&1; then
+  python3 - "$BASE" <<'PY'
 import concurrent.futures, collections, sys, urllib.request, uuid
 base = sys.argv[1]
 def jugar(_):
@@ -317,6 +528,29 @@ print("  respuestas:", dict(collections.Counter(codigos)))
 assert codigos.count(201) == 20, codigos
 print("  [OK] 20/20 partidas insertadas sin errores")
 PY
+else
+  aviso "python3 no disponible; se usa concurrencia con curl."
+  TMPC="$(mktemp -d)"
+  for i in $(seq 1 20); do
+    (
+      curl -sS -o /dev/null -w '%{http_code}\n' \
+        -X POST "$BASE/partidas?jugadores=3" \
+        -H "X-Id-Solicitud: $(nuevo_uuid)" >"$TMPC/$i"
+    ) &
+  done
+  wait || true
+  creadas="$(grep -l '^201$' "$TMPC"/* 2>/dev/null | wc -l)"
+  printf '  respuestas: '
+  cat "$TMPC"/* 2>/dev/null | sort | uniq -c | tr '\n' ' '
+  printf '\n'
+  rm -rf "$TMPC"
+  if [[ "$creadas" -eq 20 ]]; then
+    ok "20/20 partidas insertadas sin errores"
+  else
+    error "Solo $creadas/20 partidas devolvieron 201."
+    exit 1
+  fi
+fi
 curl -sS "$BASE/estadisticas" | json
 
 # ---------------------------------------------------------------------------
